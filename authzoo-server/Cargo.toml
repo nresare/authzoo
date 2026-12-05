@@ -18,10 +18,10 @@ telemetry = ["dep:opentelemetry", "dep:opentelemetry_sdk", "dep:opentelemetry-ot
 [dependencies]
 anyhow = "1.0"
 axum = "0.8"
-axum-server = { version = "0.8", features = ["tls-rustls-no-provider"] }
+axum-server = { version = "0.9", features = ["tls-rustls-no-provider"] }
 rustls = { version = "0.23", default-features = false, features = ["std", "tls12"] }
 rustls-graviola = "0.4"
-tokio = { version = "1.51", features = ["rt", "signal", "time"] }
+tokio = { version = "1.54", features = ["rt", "signal", "time"] }
 tracing = "0.1"
 
 opentelemetry = { version = "0.33", default-features = false, features = ["trace"], optional = true }
@@ -36,5 +36,5 @@ opentelemetry-proto = { version = "0.33", default-features = false, features = [
 tonic = { version = "0.14", features = ["transport"] }
 tokio-stream = { version = "0.1", features = ["net"] }
 tower = { version = "0.5", features = ["util"] }
-tokio = { version = "1.51", features = ["macros", "rt-multi-thread", "net", "sync"] }
+tokio = { version = "1.54", features = ["macros", "rt-multi-thread", "net", "sync"] }
 reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "http2"] }
