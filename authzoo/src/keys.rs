@@ -38,6 +38,7 @@ fn decoding_key_for_algorithm(
                 .into());
             }
             DecodingKey::from_secret(validation_key.as_bytes())
+                .context("failed to parse HMAC key")?
         }
         Algorithm::RS256
         | Algorithm::RS384
@@ -50,7 +51,7 @@ fn decoding_key_for_algorithm(
             .context("failed to parse EC validation key")?,
         Algorithm::EdDSA => DecodingKey::from_ed_pem(validation_key.as_bytes())
             .context("failed to parse EdDSA validation key")?,
-        _ => todo!("Unhandled algorithm {:?}", algorithm),
+        _ => todo!("Unknown algorithm {:?}", algorithm),
     };
     Ok(decoding_key)
 }
