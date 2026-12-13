@@ -37,7 +37,7 @@ fn decoding_key_for_algorithm(
                 )
                 .into());
             }
-            DecodingKey::from_secret(validation_key.as_bytes())
+            DecodingKey::from_secret(validation_key.as_bytes()).context("invalid HMAC key.")?
         }
         Algorithm::RS256
         | Algorithm::RS384

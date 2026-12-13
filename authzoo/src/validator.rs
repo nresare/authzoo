@@ -212,7 +212,7 @@ mod tests {
             let token = encode(
                 &Header::new(Algorithm::HS256),
                 &claims,
-                &EncodingKey::from_secret(b"shared-secret"),
+                &EncodingKey::from_secret(b"shared-secret").unwrap(),
             )
             .unwrap();
             let error = validator
@@ -227,7 +227,7 @@ mod tests {
         let token = encode(
             &Header::new(Algorithm::HS256),
             &claims,
-            &EncodingKey::from_secret(b"wrong-secret"),
+            &EncodingKey::from_secret(b"wrong-secret").unwrap(),
         )
         .unwrap();
         assert!(
@@ -245,7 +245,7 @@ mod tests {
         let token = encode(
             &Header::new(Algorithm::HS384),
             &claims,
-            &EncodingKey::from_secret(b"shared-secret"),
+            &EncodingKey::from_secret(b"shared-secret").unwrap(),
         )
         .unwrap();
         assert!(matches!(
@@ -371,7 +371,7 @@ mod tests {
                 "exp": exp,
                 "groups": groups,
             }),
-            &EncodingKey::from_secret(b"shared-secret"),
+            &EncodingKey::from_secret(b"shared-secret").unwrap(),
         )
         .unwrap()
     }
@@ -475,7 +475,7 @@ mod tests {
                 organization_slug,
                 pipeline_slug,
             },
-            &EncodingKey::from_secret(b"shared-secret"),
+            &EncodingKey::from_secret(b"shared-secret").unwrap(),
         )
         .unwrap()
     }
