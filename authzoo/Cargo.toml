@@ -1,6 +1,6 @@
 [package]
 name = "authzoo"
-version = "0.1.7"
+version = "0.1.8"
 edition.workspace = true
 license = "MIT"
 repository.workspace = true
